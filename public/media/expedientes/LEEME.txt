@@ -1,0 +1,14 @@
+Carpeta para fotografías reales de expedientes (Bajo Sello)
+===========================================================
+
+1. Guarda aquí las fotos reales en blanco y negro o color (la interfaz las
+   convierte automáticamente a B&N de alto contraste con la retícula roja):
+   - abalos.jpg
+   - koldo.jpg
+   - aldama.jpg
+   - sanchez.jpg
+   - (y opcionalmente fotos del accidente para el muro de fondo)
+
+2. Activa la propiedad `image` en `DOSSIER_SUBJECTS` dentro de:
+   src/components/Act0Surveillance.tsx
+   Ejemplo: image: './media/expedientes/abalos.jpg'

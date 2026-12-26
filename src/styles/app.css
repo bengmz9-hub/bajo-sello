@@ -1,0 +1,188 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bs-paper: #efece6;
+  --color-bs-surface: #e5e1d8;
+  --color-bs-ink: #1c1d1f;
+  --color-bs-muted: #5e5b54;
+  --color-bs-rule: #c9c4b8;
+  --color-bs-seal: #a62626;
+
+  --font-sans: "Segoe UI Variable", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "Cascadia Mono", "Consolas", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  background-color: #efece6;
+  color: #1c1d1f;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  background-color: #efece6;
+}
+
+:focus-visible {
+  outline: 2px solid #a62626;
+  outline-offset: 2px;
+}
+
+/* Compensa la navbar fija (56px) al navegar por anclas con scrollIntoView en móvil */
+section[id],
+footer[id] {
+  scroll-margin-top: 56px;
+}
+
+#prologo {
+  scroll-margin-top: 0;
+}
+
+/* ==========================================================================
+   Textura de grano de papel estática (~2.5% opacidad, rasterizada 1 vez)
+   ========================================================================== */
+.paper-grain-layer {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 120px 120px;
+}
+
+/* Cuadrícula milimetrada ultra-sutil (exclusiva del prólogo Samaritan) */
+.paper-grid-subtle {
+  background-image:
+    linear-gradient(to right, rgba(201, 196, 184, 0.32) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(201, 196, 184, 0.32) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* ==========================================================================
+   Censura documental (bloques negros que se retraen en GPU con scaleX)
+   ========================================================================== */
+.redaction-wrap {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+  vertical-align: baseline;
+  padding: 0 0.14em;
+}
+
+.redaction-bar {
+  position: absolute;
+  inset: 0.04em 0;
+  background-color: #1c1d1f;
+  transform-origin: right center;
+  pointer-events: none;
+}
+
+/* Ajuste exclusivo para tablets bajas (1024×600..679px): evita solape vertical sin tocar escritorio >= 680px */
+@media (min-width: 1024px) and (max-height: 679px) {
+  .phase-unified {
+    padding-top: 2.75rem;
+  }
+
+  .phase-unified .poi-ref-tag {
+    margin-bottom: 0.65rem;
+  }
+
+  .orbit-stage {
+    height: min(79vh, 476px);
+  }
+
+  .orbit-stage .orbit-card {
+    padding: 0.7rem 0.9rem;
+  }
+
+  .orbit-stage .poi-bbox {
+    padding: 0.85rem 1.1rem;
+  }
+}
+
+/* ==========================================================================
+   Botón píldora reactivo de doble capa (composite-only: transform + opacity)
+   ========================================================================== */
+.sliding-btn {
+  transition-property: background-color, border-color, color;
+  transition-duration: 220ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sliding-btn-clip {
+  position: relative;
+  display: inline-grid;
+  overflow: hidden;
+  line-height: 1.25;
+}
+
+.sliding-btn-text {
+  grid-area: 1 / 1;
+  display: inline-block;
+  transition-property: transform, opacity;
+  transition-duration: 340ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sliding-btn-text-static {
+  transform: translate3d(0, 0, 0);
+  opacity: 1;
+}
+
+.sliding-btn-text-hover {
+  transform: translate3d(0, 115%, 0);
+  opacity: 0;
+}
+
+.sliding-btn:focus-visible .sliding-btn-text-static {
+  transform: translate3d(0, -115%, 0);
+  opacity: 0;
+}
+
+.sliding-btn:focus-visible .sliding-btn-text-hover {
+  transform: translate3d(0, 0, 0);
+  opacity: 1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .sliding-btn:hover .sliding-btn-text-static {
+    transform: translate3d(0, -115%, 0);
+    opacity: 0;
+  }
+
+  .sliding-btn:hover .sliding-btn-text-hover {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+  }
+}
+
+/* Protección de iframes activos con Lenis (evita bloqueo de clics en YouTube) */
+html.lenis.lenis-smooth iframe {
+  pointer-events: auto;
+}
+
+html.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   Accesibilidad: prefers-reduced-motion (anulable con data-motion="full")
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-motion="full"]) .sliding-btn-text {
+    transition: none;
+  }
+
+  html:not([data-motion="full"]) .sliding-btn:hover .sliding-btn-text-static,
+  html:not([data-motion="full"]) .sliding-btn:focus-visible .sliding-btn-text-static {
+    transform: none;
+    opacity: 1;
+  }
+
+  html:not([data-motion="full"]) .sliding-btn-text-hover {
+    display: none;
+  }
+}
